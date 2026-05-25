@@ -1,0 +1,76 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# VS Code local state (keep shared settings)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Logs and runtime artifacts
+*.log
+logs/
+tmp/
+temp/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Java/JVM
+target/
+out/
+.gradle/
+
+# .NET
+bin/
+obj/
+
+# Go
+*.test
+cover.out
+
+# Rust
+target/
+
+# Tool/cache folders
+.cache/
+.idea/
+
+# Spec Kit local/generated state
+.specify/extensions/.registry
+.specify/tmp/
+.specify/logs/
