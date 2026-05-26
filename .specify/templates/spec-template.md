@@ -68,6 +68,15 @@
 
 [Add more user stories as needed, each with an assigned priority]
 
+### Constitution Alignment *(mandatory)*
+
+- Map each business rule to one or more functional requirements (e.g., BR-001 → FR-00X).
+- For money-movement features, include scenarios covering invalid amount rejection and overdraft
+  rejection.
+- For business-account features, include scenarios for email validation, UEN uniqueness, secretary
+  workflow, and OTP/approval requirements when applicable.
+- State how each rule will be verified by automated tests.
+
 ### Edge Cases
 
 <!--
@@ -97,6 +106,13 @@
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### Traceability Requirements *(mandatory)*
+
+- **TR-001**: Each FR MUST reference at least one acceptance scenario.
+- **TR-002**: Each FR that defines a business rule MUST reference planned test coverage.
+- **TR-003**: Each security-sensitive FR MUST state how secrets/config are handled without committing
+  credentials.
 
 ### Key Entities *(include if feature involves data)*
 

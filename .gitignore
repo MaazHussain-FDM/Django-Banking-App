@@ -49,6 +49,10 @@ __pycache__/
 .venv/
 venv/
 env/
+*.egg-info/
+.coverage
+coverage.xml
+db.sqlite3
 
 # Java/JVM
 target/

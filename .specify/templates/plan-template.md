@@ -40,7 +40,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Readability Gate**: Design MUST remain beginner-friendly; justify any added complexity.
+- **Stack Gate**: MVP scope MUST stay within Django + Python + SQLite3 (+ Waitress for local serving).
+- **Money Rules Gate**: Plans MUST include validation for amounts > 0 and explicit overdraft rejection.
+- **Ledger Gate**: Successful deposits/withdrawals MUST be persisted as transactions.
+- **Testing Gate**: Plan MUST include automated tests for account creation, deposit, withdrawal, and
+  overdraft rejection when those flows are in scope.
+- **Security Gate**: Plan MUST keep secrets out of committed code/config and define safe config loading.
+- **Traceability Gate**: Business rules MUST map from spec requirements to tasks and tests.
 
 ## Project Structure
 
