@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Business Account Login</h2>
+<p class="muted">
+    Use the generated business credentials to access the business portal.
+</p>
+<section class="guide-box">
+    <p class="muted">
+        Select <strong>Owner</strong> if you are the business owner. Select <strong>Secretary</strong> for delegated access.
+        Owner authorization key is required only when approving or rejecting transaction requests.
+    </p>
+</section>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.business_username.id_for_label }}">Business username</label><br>
+        {{ form.business_username }}
+        <span class="field-errors">{{ form.business_username.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.password.id_for_label }}">Business password</label><br>
+        {{ form.password }}
+        <span class="field-errors">{{ form.password.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.access_role.id_for_label }}">Access role</label><br>
+        {{ form.access_role }}
+        <span class="field-errors">{{ form.access_role.errors }}</span>
+    </p>
+    <button type="submit">Login to Business Portal</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:login' %}">Back to personal login</a>
+</div>
+{% endblock %}

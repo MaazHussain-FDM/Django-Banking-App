@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transaction History</h2>
+<p><strong>Account:</strong> {{ account.account_number }}</p>
+
+{% if transactions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Resulting Balance</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for tx in transactions %}
+            <tr>
+                <td>{{ tx.transaction_type }}</td>
+                <td>{{ tx.amount }}</td>
+                <td>{{ tx.resulting_balance }}</td>
+                <td>{{ tx.created_at }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No successful transactions are available yet.</p>
+{% endif %}
+
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:dashboard' %}">Dashboard</a>
+    <a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Back to account details</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Login</h2>
+<p class="muted">Use your app user account to access your banking data.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.username.id_for_label }}">Username</label><br>
+        {{ form.username }}
+        <span class="field-errors">{{ form.username.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.password.id_for_label }}">Password</label><br>
+        {{ form.password }}
+        <span class="field-errors">{{ form.password.errors }}</span>
+    </p>
+<button type="submit">Login</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:signup' %}">Need an account? Sign up</a>
+</div>
+{% endblock %}

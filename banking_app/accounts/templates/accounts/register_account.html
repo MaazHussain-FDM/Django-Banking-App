@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Bank Account</h2>
+<p class="muted">Create your personal account. Business account creation is managed from a dedicated business setup page.</p>
+<section class="guide-box">
+    <h3>Personal account form</h3>
+    <p class="muted">
+        This page is for personal accounts only. For business name, UEN, and secretary options, use
+        <strong>Create business account</strong>.
+    </p>
+</section>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.holder_name.id_for_label }}">Holder name</label><br>
+        {{ form.holder_name }}
+        <span class="field-errors">{{ form.holder_name.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.holder_email.id_for_label }}">Holder email</label><br>
+        {{ form.holder_email }}
+        <span class="field-errors">{{ form.holder_email.errors }}</span>
+    </p>
+    <button type="submit">Create Personal Account</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
+    <a class="action-link" href="{% url 'accounts:create_business' %}">Create business account instead</a>
+</div>
+{% endblock %}

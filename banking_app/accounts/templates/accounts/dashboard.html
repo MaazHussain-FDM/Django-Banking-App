@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Banking Dashboard</h2>
+<p class="muted">Manage your personal and business accounts. Business accounts can also be accessed via separate business credentials.</p>
+<section class="guide-box">
+    <h3>Start here</h3>
+    <ol class="guide-steps">
+        <li>Create your personal account first.</li>
+        <li>Create a business account only from <strong>Create business account</strong>.</li>
+        <li>Save generated business credentials and owner authorization key.</li>
+        <li>Use Business Portal to request transactions, then approve/reject as owner.</li>
+    </ol>
+</section>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:register' %}">+ Create personal account</a>
+    <a class="action-link" href="{% url 'accounts:create_business' %}">+ Create business account</a>
+    <a class="action-link" href="{% url 'accounts:business_login' %}">Business account login portal</a>
+</div>
+
+<h3>Personal Accounts</h3>
+{% if personal_accounts %}
+    <table>
+        <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Holder Email</th>
+                <th>Balance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for account in personal_accounts %}
+            <tr>
+                <td>{{ account.account_number }}</td>
+                <td>{{ account.holder_email }}</td>
+                <td>{{ account.balance }}</td>
+                <td><a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Open</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>You do not have a personal account yet.</p>
+{% endif %}
+
+<h3>Owned Business Accounts</h3>
+{% if owned_business_accounts %}
+    <table>
+        <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Business Name</th>
+                <th>UEN</th>
+                <th>Managed By</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for account in owned_business_accounts %}
+            <tr>
+                <td>{{ account.account_number }}</td>
+                <td>{{ account.business_name }}</td>
+                <td>{{ account.uen }}</td>
+                <td>
+                    Owner: {{ account.owner.username }}
+                    {% if account.management_mode == "SECRETARY" %}
+                        <br>Secretary: {{ account.secretary_name }} ({{ account.secretary_email }})
+                    {% endif %}
+                </td>
+                <td><span class="badge">Active</span></td>
+                <td><a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Open</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>You do not own any business accounts yet.</p>
+{% endif %}
+
+<h3>Business Accounts You Can Access as Secretary</h3>
+{% if secretary_business_accounts %}
+    <table>
+        <thead>
+            <tr>
+                <th>Account Number</th>
+                <th>Business Name</th>
+                <th>Owner</th>
+                <th>Secretary</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for account in secretary_business_accounts %}
+            <tr>
+                <td>{{ account.account_number }}</td>
+                <td>{{ account.business_name }}</td>
+                <td>{{ account.owner.username }}</td>
+                <td>{{ account.secretary_name }} ({{ account.secretary_email }})</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="muted">Use the Business account login portal with shared business credentials to initiate requests.</p>
+{% else %}
+    <p>No secretary-managed business accounts are linked to your email.</p>
+{% endif %}
+{% endblock %}

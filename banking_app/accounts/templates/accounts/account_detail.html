@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Account Details</h2>
+<p><strong>Account Number:</strong> {{ account.account_number }}</p>
+<p><strong>Account Type:</strong> <span class="badge">{{ account.get_account_type_display }}</span></p>
+<p><strong>Holder Name:</strong> {{ account.holder_name }}</p>
+<p><strong>Holder Email:</strong> {{ account.holder_email }}</p>
+<p><strong>Current Balance:</strong> {{ account.balance }}</p>
+{% if account.account_type == "BUSINESS" %}
+    <p><strong>Business Name:</strong> {{ account.business_name }}</p>
+    <p><strong>UEN:</strong> {{ account.uen }}</p>
+    <p><strong>Management Mode:</strong> {{ account.get_management_mode_display }}</p>
+    <p><strong>Business Login Username:</strong> {{ account.business_login_username }}</p>
+    <p><strong>Owner:</strong> {{ account.owner.username }}</p>
+    {% if account.management_mode == "SECRETARY" %}
+        <p><strong>Secretary Name:</strong> {{ account.secretary_name }}</p>
+    {% endif %}
+    {% if account.secretary_email %}
+        <p><strong>Secretary Email:</strong> {{ account.secretary_email }}</p>
+    {% endif %}
+{% endif %}
+
+{% if pending_requests %}
+    <h3>Pending Owner Decisions</h3>
+    <ul class="muted">
+    {% for req in pending_requests %}
+        <li>
+            {{ req.transaction_type }} {{ req.amount }} requested by {{ req.requested_by_label }} at {{ req.created_at }} -
+            <a class="action-link" href="{% url 'accounts:decide_business_request' account.account_number req.id %}">Approve / Reject</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:dashboard' %}">Dashboard</a>
+    <a class="action-link" href="{% url 'accounts:deposit' account.account_number %}">Deposit</a>
+    <a class="action-link" href="{% url 'accounts:withdraw' account.account_number %}">Withdraw</a>
+    <a class="action-link" href="{% url 'accounts:transactions' account.account_number %}">Transaction History</a>
+    <a class="action-link" href="{% url 'accounts:register' %}">Register New Account</a>
+    <a class="action-link" href="{% url 'accounts:create_business' %}">Create Business Account</a>
+    {% if account.account_type == "BUSINESS" %}
+        <a class="action-link" href="{% url 'accounts:business_login' %}">Business Login Portal</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Business Portal</h2>
+<p><strong>Account:</strong> {{ account.account_number }} ({{ account.business_name }})</p>
+<p><strong>Logged in as:</strong> {{ access_label }} ({{ access_role }})</p>
+<p><strong>Current Balance:</strong> {{ account.balance }}</p>
+<p><strong>Owner:</strong> {{ account.owner.username }} | <strong>Secretary:</strong> {{ account.secretary_name|default:"N/A" }}</p>
+
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:business_request_transaction' %}">Initiate deposit/withdrawal request</a>
+    <a class="action-link" href="{% url 'accounts:business_logout' %}">Logout business portal</a>
+    {% if user.is_authenticated and user == account.owner %}
+        <a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Owner approval screen</a>
+    {% endif %}
+</div>
+
+<h3>Pending Requests</h3>
+{% if pending_requests %}
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Requested By</th>
+                <th>Created</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for req in pending_requests %}
+            <tr>
+                <td>{{ req.transaction_type }}</td>
+                <td>{{ req.amount }}</td>
+                <td>{{ req.requested_by_label }} ({{ req.requested_by_role }})</td>
+                <td>{{ req.created_at }}</td>
+                <td><span class="badge">{{ req.status }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No pending requests.</p>
+{% endif %}
+
+<h3>Recent Transactions</h3>
+{% if recent_transactions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Resulting Balance</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for tx in recent_transactions %}
+            <tr>
+                <td>{{ tx.transaction_type }}</td>
+                <td>{{ tx.amount }}</td>
+                <td>{{ tx.resulting_balance }}</td>
+                <td>{{ tx.created_at }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No successful transactions yet.</p>
+{% endif %}
+{% endblock %}

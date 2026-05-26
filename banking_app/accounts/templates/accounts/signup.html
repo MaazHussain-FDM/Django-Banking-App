@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create User Login</h2>
+<p class="muted">Create your secure user login before creating bank accounts.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.username.id_for_label }}">Username</label><br>
+        {{ form.username }}
+        <span class="field-errors">{{ form.username.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.email.id_for_label }}">Email</label><br>
+        {{ form.email }}
+        <span class="field-errors">{{ form.email.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.password1.id_for_label }}">Password</label><br>
+        {{ form.password1 }}
+        <span class="field-errors">{{ form.password1.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.password2.id_for_label }}">Confirm password</label><br>
+        {{ form.password2 }}
+        <span class="field-errors">{{ form.password2.errors }}</span>
+    </p>
+<button type="submit">Create User</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:login' %}">Already have an account? Login</a>
+</div>
+{% endblock %}

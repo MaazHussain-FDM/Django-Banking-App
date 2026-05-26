@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Initiate Business Transaction Request</h2>
+<p><strong>Account:</strong> {{ account.account_number }} ({{ account.business_name }})</p>
+<p><strong>Your role:</strong> {{ access_role }}</p>
+<p class="muted">
+    Every business transaction requires owner authorization before execution.
+    This form only submits a request.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.transaction_type.id_for_label }}">Transaction type</label><br>
+        {{ form.transaction_type }}
+        <span class="field-errors">{{ form.transaction_type.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.amount.id_for_label }}">Amount</label><br>
+        {{ form.amount }}
+        <span class="field-errors">{{ form.amount.errors }}</span>
+    </p>
+    <button type="submit">Submit Request</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:business_dashboard' %}">Back to business dashboard</a>
+</div>
+{% endblock %}

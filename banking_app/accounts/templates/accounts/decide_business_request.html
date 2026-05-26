@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Owner Decision Required</h2>
+<p><strong>Account:</strong> {{ account.account_number }} ({{ account.business_name }})</p>
+<p><strong>Request:</strong> {{ txn_request.transaction_type }} {{ txn_request.amount }}</p>
+<p><strong>Requested by:</strong> {{ txn_request.requested_by_label }} ({{ txn_request.requested_by_role }})</p>
+<p><strong>Created at:</strong> {{ txn_request.created_at }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.decision.id_for_label }}">Decision</label><br>
+        {{ form.decision }}
+        <span class="field-errors">{{ form.decision.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.authorization_key.id_for_label }}">Owner authorization key</label><br>
+        {{ form.authorization_key }}
+        <span class="field-errors">{{ form.authorization_key.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.note.id_for_label }}">Decision note (optional)</label><br>
+        {{ form.note }}
+        <span class="field-errors">{{ form.note.errors }}</span>
+    </p>
+    <button type="submit">Submit Decision</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Back to account details</a>
+</div>
+{% endblock %}

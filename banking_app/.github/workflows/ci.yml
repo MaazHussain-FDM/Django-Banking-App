@@ -1,0 +1,48 @@
+name: Banking App CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-analyze:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: banking_app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check migrations
+        run: python manage.py makemigrations --check
+
+      - name: Run tests with coverage
+        run: pytest
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: banking_app/coverage.xml
+
+      - name: Sonar scan
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          curl -sSLo sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-6.0.0.4432-linux.zip
+          python - << 'PY'
+import zipfile
+zipfile.ZipFile("sonar-scanner.zip").extractall(".")
+PY
+          ./sonar-scanner-6.0.0.4432-linux/bin/sonar-scanner -Dsonar.token=$SONAR_TOKEN

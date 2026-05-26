@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Deposit Funds</h2>
+<p><strong>Account:</strong> {{ account.account_number }}</p>
+<p><strong>Current Balance:</strong> {{ account.balance }}</p>
+{% if account.account_type == "BUSINESS" %}
+    <p class="muted">This business deposit will be submitted as a request and requires owner authorization.</p>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <label for="{{ form.amount.id_for_label }}">Amount</label><br>
+        {{ form.amount }}
+        <span class="field-errors">{{ form.amount.errors }}</span>
+    </p>
+    <button type="submit">Submit Deposit</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:dashboard' %}">Dashboard</a>
+    <a class="action-link" href="{% url 'accounts:account_detail' account.account_number %}">Back to account details</a>
+</div>
+{% endblock %}

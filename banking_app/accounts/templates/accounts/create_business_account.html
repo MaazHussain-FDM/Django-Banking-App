@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Business Account</h2>
+<p class="muted">
+    Create a business account from your personal profile. A separate business login username, password,
+    and owner authorization key will be generated after successful creation.
+</p>
+<section class="guide-box">
+    <h3>What happens next</h3>
+    <ol class="guide-steps">
+        <li>Fill business details (Business Name + UEN are mandatory).</li>
+        <li>Choose management mode (self-managed or secretary-assisted).</li>
+        <li>After creation, copy and save credentials from the one-time credentials screen.</li>
+    </ol>
+</section>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        <label for="{{ form.holder_name.id_for_label }}">Owner display name</label><br>
+        {{ form.holder_name }}
+        <span class="field-errors">{{ form.holder_name.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.holder_email.id_for_label }}">Owner email</label><br>
+        {{ form.holder_email }}
+        <span class="field-errors">{{ form.holder_email.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.business_name.id_for_label }}">Business name</label><br>
+        {{ form.business_name }}
+        <span class="field-errors">{{ form.business_name.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.uen.id_for_label }}">UEN</label><br>
+        {{ form.uen }}
+        <span class="field-errors">{{ form.uen.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.management_mode.id_for_label }}">Management mode</label><br>
+        {{ form.management_mode }}
+        <span class="field-errors">{{ form.management_mode.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.secretary_name.id_for_label }}">Secretary name (if secretary-assisted)</label><br>
+        {{ form.secretary_name }}
+        <span class="field-errors">{{ form.secretary_name.errors }}</span>
+    </p>
+    <p>
+        <label for="{{ form.secretary_email.id_for_label }}">Secretary email (if secretary-assisted)</label><br>
+        {{ form.secretary_email }}
+        <span class="field-errors">{{ form.secretary_email.errors }}</span>
+    </p>
+    <button type="submit">Create Business Account</button>
+</form>
+<div class="actions">
+    <a class="action-link" href="{% url 'accounts:dashboard' %}">Back to dashboard</a>
+</div>
+{% endblock %}
